@@ -1,0 +1,13 @@
+mec / trat     control    premio     sesgo
+------------------------------------------
+seligman         0.87*     0.75      0.69 
+lewinsohn        0.84      0.97*     0.58 
+beck             0.53      0.55      0.97*
+
+Recuperación = engagement medio en la fase 'post' (sin intervención).
+* = tratamiento emparejado (diagonal). Predicción: diagonal > cruzados.
+  seligman   emparejado=0.87  cruzados=[0.75, 0.69]  margen=+0.12  OK
+  lewinsohn  emparejado=0.97  cruzados=[0.84, 0.58]  margen=+0.12  OK
+  beck       emparejado=0.97  cruzados=[0.53, 0.55]  margen=+0.43  OK
+
+DOBLE DISOCIACIÓN (diagonal domina en todos): SÍ

@@ -1,0 +1,54 @@
+# Léxico prohibido en la ENTRADA (agente, mecanismos, prompt del verbalizador).
+# Una palabra/raíz por línea. El test test_sin_lexico_sintomatico aplica esto a
+# mechanisms.py y al prompt de verbalize.py. Puede aparecer SOLO en measure.py
+# y en los tests (capa de medida).
+# Añade aquí cualquier término sintomático o de etiqueta que detectes.
+
+# --- nombres de trastornos / etiquetas ---
+depresion
+depresión
+depresivo
+depresiva
+distimia
+trastorno
+
+# --- síntomas afectivos / cognitivos ---
+triste
+tristeza
+anhedonia
+anhedónico
+desesperanza
+desesperado
+culpa
+inutilidad
+desesperación
+abatimiento
+melancolia
+melancolía
+infelicidad
+vacio
+vacío
+
+# --- síntomas neurovegetativos / somáticos ---
+insomnio
+fatiga
+cansancio
+apetito
+suicid
+suicidio
+suicida
+autolesion
+autolesión
+
+# --- instrumentos / nosología ---
+phq
+phq-9
+bdi
+dsm
+cie-10
+criterio diagnostico
+criterio diagnóstico
+sintoma
+síntoma
+sintomatico
+sintomático

@@ -1,0 +1,11 @@
+mecanismo         anhedonia    desesperanza       pasividad     negatividad
+---------------------------------------------------------------------------
+null                0.13 .          0.18 .          0.24 .          0.00 . 
+seligman            0.17 .          0.73ON          0.70ON          0.00 . 
+lewinsohn           0.55ON          0.31 .          0.65ON          0.00 . 
+rumiacion           0.17 .          0.36 .          0.40 ?          0.00 . 
+beck                0.15 .          0.77ON          0.68ON          0.68ON 
+
+Bandas (off_max, on_min) por dimensión: anhedonia=(0.24, 0.28), desesperanza=(0.45, 0.55), pasividad=(0.35, 0.45), negatividad=(0.25, 0.45)
+Símbolos: 'ON'=ON · ' . '=OFF · ' ? '=ambigua (solo celdas preregistradas se evalúan)
+Coincide con preregistro: SÍ
