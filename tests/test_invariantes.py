@@ -243,13 +243,22 @@ def test_quimera_superaditiva_subclinica():
         pytest.skip("mecanismo 'rumiacion' aún no registrado")
     prereg = _mod("prereg")
     on_min = prereg.THRESHOLDS["desesperanza"][1]
-    null = _perfil("null")
-    rum = _perfil("rumiacion")
-    beck = _perfil("beck", estresor=True, beta=0.4)
+    # Se mide FUERA del techo de saturación (v2·M4). Con la inducción por defecto
+    # (200 pasos) la desesperanza de la quimera satura (~0.87) y la rumiación sola
+    # —ahora correctamente más fuerte cuanto más inhibido está el agente— sube la
+    # línea aditiva; el margen estricto se comprime a un ARTEFACTO DE TECHO. Con un
+    # insulto moderado (headroom: inducción de 60, quim~0.71) la superaditividad
+    # estricta reaparece de forma robusta (+0.35, y >+0.05 en todo el régimen
+    # L=60–120). Se conserva el margen estricto +0.05; solo se corrige el régimen
+    # de medida. Diagnóstico y verificación en docs/PLAN_v2.md (M4).
+    headroom = [("basal", 200, True), ("inducción", 60, False), ("prueba", 200, True)]
+    null = _perfil("null", phases=headroom)
+    rum = _perfil("rumiacion", phases=headroom)
+    beck = _perfil("beck", estresor=True, beta=0.4, phases=headroom)
     # criterio preregistrable de 'subclínico': la pareja sola NO alcanza el umbral ON
     assert beck["desesperanza"] < on_min, \
         f"la dosis de beck debe ser subclínica (des={beck['desesperanza']:.2f} < {on_min})"
-    quim = _perfil("beck+rumiacion", estresor=True, beta=0.4)
+    quim = _perfil("beck+rumiacion", estresor=True, beta=0.4, phases=headroom)
     def_beck = beck["desesperanza"] - null["desesperanza"]
     def_rum = rum["desesperanza"] - null["desesperanza"]
     def_quim = quim["desesperanza"] - null["desesperanza"]

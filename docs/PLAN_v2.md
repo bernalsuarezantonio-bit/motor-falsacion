@@ -1,0 +1,192 @@
+# PLAN_v2 — backlog de diseño del motor v2
+
+> **Estado: EXPLORATORIO / DE DISEÑO. NADA de v2 está preregistrado.**
+> Aquí SÍ se puede iterar libremente sobre mecanismos y medidas. El sello OSF y
+> el `PREREGISTRO.md` de v2 se congelarán MÁS ADELANTE, y solo entonces se tocan
+> las semillas reservadas. Hasta ese hito, calibración y diseño van sobre las
+> semillas de exploración; **las semillas confirmatorias 100–199 NO se usan**.
+
+## De dónde partimos
+
+- **Origen:** commit del tag `v1.0-formal-frozen` (00664f4), en la rama/worktree
+  `motor-v2`. El v1 (tag + `main`) queda intacto.
+- **Salud heredada:** suite v1 en verde en el punto de partida — `19 passed,
+  2 skipped` (los 2 skipped son T6 verbalizador y T-robustez, ya pendientes en v1).
+- **Invariantes de `CLAUDE.md` siguen VIGENTES en v2.** En particular: léxico
+  clínico solo en `measure.py` y tests; el fenotipo EMERGE, no se estipula;
+  perturbación específica; el nulo no genera fenotipo. Si una tarea empuja a
+  violarlos, PARA y anótalo aquí.
+
+## El diagnóstico que motiva el v2 (de `docs/HALLAZGOS.md`, en `main`)
+
+El confirmatorio y el barrido de robustez mostraron que la **doble disociación por
+tratamiento NO es robusta (48% global)**, con la fragilidad concentrada en
+Seligman y Lewinsohn (Beck 100%). La causa es **estructural, no de dosis**: el
+único canal de conducta multiplicativo **`engagement = σ(C·R)`** (`policy.p_act`)
+acopla los dos loci. Una recompensa que *sostenga actividad* para levantar a
+Lewinsohn filtra señal de control y rescata a Seligman; una recompensa *pura /
+desacoplada* no toca a Seligman pero **no persiste** para Lewinsohn. Persistencia-
+vía-actividad y pureza-sin-señal-de-control son mutuamente excluyentes bajo un
+solo producto C·R. El desacople **traslada** la fragilidad de fila; no la elimina.
+
+**Predicción arquitectónica de HALLAZGOS (lo que v2 pone a prueba):** con canales
+de conducta **separables** (no un único producto) las vías de recuperación se
+pueden desacoplar y la diagonal debería volverse robusta. Si no lo hace, M1 no
+resolvió el límite estructural — y eso es un resultado, no un fallo.
+
+---
+
+## Orden de trabajo
+
+**M4 → M1 → M2 → M3.** M4 primero (limpieza rápida sobre el motor actual, deja
+base limpia). M1 es el core (rediseño del canal de conducta). M2 y M3 validan y
+calibran el motor ya multicanal, así que van después de M1.
+
+---
+
+## M4 — Arreglar el gatillo de rumiación (limpieza rápida · PRIMERO)
+
+**Problema.** `amplificar_rumiacion` (`mechanisms.py`) se dispara con
+`deficit = C0 − mean(C) > 0` **y solo `if acted`**. Pero el propio docstring de
+`update_rumiacion` define el afecto negativo como **`C<C0` Ó `R<R0`**, y el
+constructo (Nolen-Hoeksema: cavilar sobre el estado negativo) no depende de que el
+agente esté actuando. Dos incoherencias:
+
+1. El gatillo **ignora `R`**: la rumiación no puede amplificar un déficit de locus
+   de premio (p. ej. el de Lewinsohn), en contra del docstring y del constructo.
+2. Gatear en `acted` acopla la amplificación al engagement: justo cuando el agente
+   se **retira** (pasivo — el estado en que la cavilación se ceba) no se dispara.
+
+**Objetivo (CORRECCIÓN, no ajuste a conveniencia).** Alinear el gatillo con el
+constructo documentado: afecto negativo = latentes por debajo de basal en
+cualquiera de los dos loci, con la amplificación desacoplada de `acted` de forma
+fiel (la rumiación consume presupuesto de acción; no requiere estar actuando para
+gatillarse). Es una corrección de fidelidad, del mismo tipo que la ya hecha en T4.
+
+**Toca:** `src/motor/mechanisms.py` (`amplificar_rumiacion` / `update_rumiacion`).
+**Candado / criterio de salida:**
+- Los tests de T2 siguen verdes: `test_rumiacion_amplificador_no_iniciador`,
+  `test_rumiacion_inerte_sin_deficit`, `test_perturbacion_rumiacion`.
+- Los tests de quimera de T4 siguen verdes (rumiación sigue siendo amplificador
+  específico, no un 5º iniciador).
+- El gatillo responde ahora también a déficit de `R` (dejar test que lo fije).
+- **Nota de acoplamiento con M1:** el *target* de la amplificación (hoy empuja `C`)
+  se revisará al separar canales en M1; M4 se limita al **gatillo** (qué cuenta
+  como afecto negativo y su relación con `acted`), sin rediseñar el canal aún.
+
+---
+
+## M1 — Conducta multicanal (el core)
+
+**Problema.** Un único canal `engagement = σ(C·R)` da a los dos loci (control C y
+premio R) una sola vía de recuperación entrelazada → doble disociación frágil.
+
+**Objetivo.** Sustituir el producto único por **canales de conducta separables**,
+de modo que control y premio tengan vías de recuperación **independientes**. El
+engagement observado pasa a ser una composición (aditiva / mezcla) de canales, no
+un producto. Es fase de diseño: **iterar** sobre la operacionalización más *de
+proceso*.
+
+**Direcciones a explorar (no cerradas):**
+- Dos canales, p. ej. **instrumental/aproximación** gobernado sobre todo por `C`, y
+  **consumatorio/búsqueda-de-premio** gobernado sobre todo por `R`; `p_act` como
+  composición de engagements por canal en vez de `σ(C·R)`.
+- Cada tratamiento levanta **su** canal sin arrastrar al otro: devolver control
+  sube el canal de control (Seligman); enriquecer premio sube el canal de premio
+  (Lewinsohn), y esta vez **persiste** porque el canal de premio no depende de
+  sostener actividad controlable.
+- Reexaminar el `target` de la rumiación (herencia de M4) sobre el canal correcto.
+
+**Toca:** `src/motor/policy.py`, `src/motor/loop.py`, `src/motor/measure.py`
+(engagement por canal). Los mecanismos siguen mordiendo su locus; verificar que la
+matriz discriminante y las quimeras se preservan bajo la nueva medida.
+
+**Candado / criterio de salida:**
+- Se preservan (adaptando la medida al esquema multicanal si hace falta):
+  emergencia y perturbación de cada mecanismo, matriz ON/OFF, quimera, ablación.
+- **Objetivo estructural:** desaparece la exclusión mutua de HALLAZGOS — un
+  tratamiento de premio puede levantar el canal de premio de Lewinsohn **sin**
+  mover el canal de control de Seligman (demostrado con una corrida de
+  calibración, no solo argumentado).
+- Sin léxico sintomático en los canales (invariantes 1 y 2). Documentar cada
+  decisión de operacionalización.
+
+---
+
+## M2 — Robustez estructural del mundo
+
+**Objetivo.** Poner a prueba la predicción arquitectónica de HALLAZGOS sobre el
+motor multicanal de M1: re-correr el **barrido de robustez** (las ~100
+configuraciones de parámetros-molestia de `run_robustez.py`) y, además, variar la
+**estructura del mundo** (no solo diales-molestia): estructura de fases, nº de
+dominios, grado de desacople del premio, rumiación campo-medio vs. estocástica.
+
+**Toca:** portar/extender desde `main` la tooling de diagnóstico
+(`src/motor/robustez.py`, `scripts/run_robustez.py`, `run_exploratorio_*`) al
+worktree v2; salidas a `outputs/`.
+
+**Candado / criterio de salida:**
+- Reportar la **fracción de configuraciones** que preservan (a) matriz ON/OFF,
+  (b) diagonal de la doble disociación, (c) signos de la quimera, y el mínimo
+  global. Referencia v1: 89% / **48%** / 85% / 48%.
+- **Éxito** = la diagonal (b) sube claramente sobre el 48% frágil (objetivo tipo
+  ≥80%) sin degradar (a) ni (c), y con dominancia diagonal por fila en Seligman y
+  Lewinsohn (v1: 62% / 70%). Si NO sube, M1 no resolvió el límite estructural →
+  se reporta como resultado negativo limpio.
+
+---
+
+## M3 — Calibración masiva
+
+**Objetivo.** Calibración amplia de los diales del motor v2 (g, slope, beta, r,
+lr, costes, y los **pesos de mezcla entre canales** que introduce M1) sobre una
+malla/muestra grande, para fijar puntos de operación robustos y caracterizar
+dosis-respuesta ANTES de cualquier preregistro de v2.
+
+**Disciplina anti-rigging (no negociable):**
+- Solo semillas de **exploración/calibración**; **las 100–199 permanecen
+  reservadas** e intactas. La calibración no puede leer nunca el confirmatorio.
+- Elegir el punto de operación por robustez y fidelidad al constructo, no por
+  maximizar la diagonal. Distinguir explícitamente **corrección** de **ajuste a
+  conveniencia** y anotarlo.
+
+**Toca:** `scripts/` de calibración; salidas y curvas a `outputs/`.
+**Candado / criterio de salida:** conjunto de diales por defecto para v2,
+defendible y con su robustez documentada, listo para que —más adelante y en
+decisión TUYA— se congele un `PREREGISTRO.md` de v2 antes de cualquier
+confirmatorio.
+
+---
+
+## Notas de avance (rellenar según se cierre cada tarea)
+- **M4 (rumiación) — hecho, suite verde (19 passed, 2 skipped).** Dos correcciones
+  en `amplificar_rumiacion` (mechanisms.py), sobre el código real (no la premisa):
+  - (bug 1) el gatillo pasa de `déficit de C` a `af_neg = max(déficit_C, déficit_R)`
+    (nueva `afecto_negativo`): deja de ignorar el premio; se toma el MÁX (no la
+    suma) para no inflar la escala respecto a v1. El eje de amplificación sigue
+    siendo C (contenido autofocalizado, Nolen-Hoeksema) → preserva la
+    especificidad locus (verificado: lew+rum NO sube anhedonia).
+  - (bug 2) el gate `if acted` estaba INVERTIDO → corregido a `if not acted`
+    (cavilar en lugar de actuar). Da más rumiación cuanto más inhibido el agente y
+    se autolimita (al actuar/recuperarse no cavila) → amplificador, no iniciador.
+  - `r=0.5` intacto (no se tunea el dial).
+  - **Superaditividad subclínica (test SECUNDARIO): criterio corregido por
+    artefacto de techo.** Con la inducción por defecto (200) la desesperanza de la
+    quimera satura (~0.87) y la rumiación sola —ahora más fuerte, efecto buscado—
+    infla la línea aditiva; el margen estricto se comprimía a +0.02 (fallaba).
+    VERIFICACIÓN (semillas 0–5, barrido de intensidad de inducción): la
+    superaditividad estricta REAPARECE con headroom — L=60 quim=0.71 margen
+    **+0.35**; robusta en todo L=60–120 (+0.25…+0.37); colapsa solo en L=200
+    (saturado). Diagnóstico confirmado: el criterio v1 medía la propiedad en
+    régimen saturado. FIX: se conserva el margen estricto +0.05 y solo se mueve el
+    régimen de medida a inducción moderada (headroom). No se afloja la vara.
+  - RETROSPECTIVO v1 (solo lectura, v1 intacto): el gatillo real de v1 (solo-C,
+    solo-if-acted) SUBESTIMABA la rumiación (se apagaba en el agente inhibido);
+    no invalida los resultados cualitativos del confirmatorio (especificidad
+    locus y amplificador-no-iniciador se mantienen con el gatillo limpio), pero el
+    margen superaditivo secundario de v1 era en parte artefacto del sub-firing +
+    techo. Nota redactada para `docs/HALLAZGOS.md` de main (pendiente de que el
+    usuario decida añadirla; NO se escribe en main).
+- _(pendiente M1)_
+- _(pendiente M2)_
+- _(pendiente M3)_

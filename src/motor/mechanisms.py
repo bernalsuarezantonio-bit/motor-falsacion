@@ -82,36 +82,76 @@ def update_lewinsohn(state, d, acted, success, reward, slope=0.18, lr=0.08, rind
     state["R"] = float(np.clip(state["R"], 0.0, 1.0))
 
 
+def afecto_negativo(state, C0=0.7, R0=0.6):
+    """
+    Afecto negativo AGREGADO: cuánto están las latentes por debajo de su basal,
+    integrando el eje de control (C) y el de premio (R). Es una variable de
+    PROCESO derivada del estado (no un síntoma): el "estado negativo" sobre el que
+    se cavila, venga el malestar del locus que venga.
+
+    Se toma el MÁXIMO de los dos déficits, no la suma: el afecto negativo es una
+    INTENSIDAD acotada fijada por el locus que peor esté, no una cantidad que se
+    dispare al acumular ambos loci. Así la magnitud queda en la misma escala que
+    la de v1 (un solo déficit) —extensión mínima y conservadora— pero ahora
+    sensible también a R. Devuelve un escalar en [0, 1].
+    """
+    d_C = max(0.0, C0 - float(state["C"].mean()))   # déficit de control
+    d_R = max(0.0, R0 - float(state["R"]))           # déficit de premio
+    return max(d_C, d_R)
+
+
 def amplificar_rumiacion(state, d, acted, success, reward, r=0.5, lr=0.08,
                          C0=0.7, R0=0.6, **_):
     """
     Amplificación PURA de la rumiación (sin aprendizaje base). Reamplifica el
-    ESTADO negativo: empuja la expectativa de control hacia abajo en proporción
-    al DÉFICIT ya presente (cuánto está C por debajo de su basal). Es un feedback
-    positivo: cuanto peor el estado, más fuerte el empuje.
+    ESTADO negativo: es un feedback positivo cuya INTENSIDAD escala con el afecto
+    negativo agregado `af_neg` (déficit de C + déficit de R). Cuanto peor el
+    estado —da igual por qué locus— más fuerte el bucle.
+      - GATILLO coherente en su eje: se dispara con `af_neg > 0`, que integra AMBOS
+        loci. Así deja de ignorar el premio (bug de v1: gatillaba solo por déficit
+        de C) y queda alineado con el docstring y con el constructo.
+      - CONTENIDO autofocalizado: lo que la cavilación deprime es la expectativa
+        de CONTROL (valoración del self / la propia eficacia — Nolen-Hoeksema: se
+        rumia sobre el self y las causas del malestar, no sobre el placer perdido).
+        Por eso el empuje cae sobre C aunque el disparo venga de un déficit de R;
+        el locus de premio (R) NO se toca -> se preserva la especificidad
+        locus-específica de la quimera (rumiación no infla la anhedonia ajena).
+      - Se cavila EN LUGAR de actuar: el bucle se dispara cuando el agente se
+        RETIRA (`not acted`), no cuando actúa. En v1 el gate estaba INVERTIDO
+        (`if acted`), que apagaba la rumiación justo en el agente inhibido
+        —Seligman avanzado— cuando teóricamente debería estar MÁS activa. Corregir
+        el signo (a) da más rumiación cuanto más inhibido está el agente, y
+        (b) la autolimita: cuando el agente actúa y se recupera, NO cavila, así
+        que sola no colapsa (amplificador, no iniciador). Es cavilar vs. actuar
+        (Nolen-Hoeksema: rumiación frente a afrontamiento activo).
       - SOLA, el aprendizaje base (recuperación normal en mundo controlable)
-        contrarresta este empuje -> efecto leve, inerte sin déficit.
+        contrarresta este empuje y, al bajar af_neg, el bucle se autolimita ->
+        efecto parcial, inerte sin déficit.
       - En QUIMERA con un iniciador que BLOQUEA la recuperación (Seligman: revisa
         lento al alza; Beck: descuenta lo positivo), el empuje no encuentra
         contrapeso y COMPONE -> el déficit de la pareja se amplifica por encima de
-        la suma (superaditivo), y sobre el locus de control de la pareja.
+        la suma (superaditivo), sobre el locus de control de la pareja.
     No hace aprendizaje de fondo: eso lo pone el mecanismo base. r = intensidad.
 
-    NOTA DE TRANSPARENCIA (preregistro): esta operacionalización —amplificación
-    PROPORCIONAL al déficit ya presente— se adoptó DURANTE T4, sustituyendo a la
-    versión inicial de T2 (amplificar la delta de aprendizaje). Es una corrección,
-    no un ajuste a conveniencia: cavilar (Nolen-Hoeksema) es rumiar sobre el
-    ESTADO negativo, no sobre el error de predicción, así que esta forma es más
-    fiel al constructo con independencia de T4. Los tests de T2 siguen verdes con
-    el cambio. El dial r=0.5 es de calibración (se barre en T-robustez).
+    NOTA DE TRANSPARENCIA (preregistro / v2·M4): dos correcciones respecto de v1
+    (tag v1.0-formal-frozen), NO ajustes a conveniencia:
+      (1) el gatillo pasa de `deficit de C` a `af_neg` (C y R): fidelidad al
+          docstring y al constructo (la rumiación responde al afecto negativo,
+          no solo al de control);
+      (2) el gate `if acted` estaba conceptualmente INVERTIDO; se corrige a
+          `if not acted` (cavilar es en lugar de actuar, no mientras se actúa).
+    El eje de amplificación sigue siendo C —el contenido autofocalizado de la
+    cavilación— por fidelidad a Nolen-Hoeksema y para no romper la especificidad
+    locus. El dial r=0.5 NO se toca (es de calibración; se barre en M3).
     """
-    deficit = C0 - float(state["C"].mean())
-    if acted and deficit > 0.0:
-        # empuje proporcional al déficit, en el dominio actuado (ligado al
-        # engagement: compite con la recuperación base de ese mismo paso). Si la
-        # base recupera rápido (nulo) lo contrarresta; si recupera lento
-        # (iniciador) lo deja ganar -> superaditividad específica.
-        state["C"][d] -= lr * r * deficit
+    af_neg = afecto_negativo(state, C0=C0, R0=R0)
+    if (not acted) and af_neg > 0.0:
+        # se cavila al retirarse (en lugar de actuar). Empuje sobre el eje de
+        # control, en un dominio (globaliza al muestrear dominios distintos por
+        # paso). Proporcional al afecto negativo: si la base recupera (af_neg baja)
+        # el empuje se apaga; si el iniciador bloquea la recuperación, gana ->
+        # superaditividad específica.
+        state["C"][d] -= lr * r * af_neg
         np.clip(state["C"], 0.0, 1.0, out=state["C"])
 
 
@@ -121,11 +161,13 @@ def update_rumiacion(state, d, acted, success, reward, r=0.5, lr=0.08,
     Rumiación: AMPLIFICADOR, no iniciador. Modela el bucle autofocalizado que se
     ceba con lo negativo ('dwelling on the negative'). En aislamiento es
     aprendizaje base (nulo) MÁS la amplificación pura:
-      - Afecto negativo = las latentes por debajo de su basal (C<C0 ó R<R0). Es
+      - Afecto negativo = las latentes por debajo de su basal, AGREGADO sobre
+        ambos loci (`af_neg = déficit_C + déficit_R`; ver `afecto_negativo`). Es
         condición de PROCESO, no un síntoma.
-      - Con afecto negativo, reamplifica las bajadas de control (extra lr*r sobre
-        deltas negativas): el déficit baja más y tarda más en revertir; el control
-        más bajo deprime p_act, que es como consume presupuesto de acción.
+      - Con afecto negativo, deprime la expectativa de control proporcional a
+        af_neg (contenido autofocalizado; ver `amplificar_rumiacion`): el déficit
+        de control baja más y tarda más en revertir; el control más bajo deprime
+        p_act, que es como consume presupuesto de acción. NO depende de `acted`.
       - Sin afecto negativo no se gatilla: idéntico al nulo. Por eso solo no
         genera el cuadro completo (fenotipo parcial) y en un mundo sano es inerte.
     Campo medio (sin sorteo): r escala la intensidad esperada del bucle.
