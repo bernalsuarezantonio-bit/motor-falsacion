@@ -1,0 +1,23 @@
+T-ROBUSTEZ (preregistrado §6) · 100 configuraciones · semillas (0, 1, 2)
+Rangos de parámetros-molestia:
+  lr             [0.05, 0.12]
+  cost           [0.1, 0.2]
+  slope          [0.12, 0.25]
+  g              [0.6, 1.0]
+  beta           [0.55, 0.85]
+  r              [0.3, 0.8]
+  FORZAR         [0.7, 0.9]
+  PREMIO_EXTRA   [0.8, 1.6]
+
+Fracción que mantiene el patrón cualitativo (de 100 configs):
+  (a) matriz ON/OFF (H5)          : 89%
+  (b) doble disociación diagonal  : 48%
+  (c) signos de la quimera (CHI)  : 85%
+  patrón global (mínimo de a/b/c) : 48%   -> criterio >=80%: NO CUMPLE
+
+Detalle fila Seligman — 'control' domina a 'premio' en: 62% de las configs
+  (cualitativo: si domina aunque sea por poco; el margen +0.05 NO se exige aquí)
+
+Variante rumiación CAMPO-MEDIO vs ESTOCÁSTICA (signos sobre semillas 0-5):
+  [campo_medio] control-locus sube=True (sel 0.69->0.98) · premio-locus NO sube=True (lew_anh 0.55->0.40) · rum>sel=True (0.53>0.30)
+  [estocastica] control-locus sube=True (sel 0.69->0.93) · premio-locus NO sube=True (lew_anh 0.55->0.42) · rum>sel=True (0.51>0.30)

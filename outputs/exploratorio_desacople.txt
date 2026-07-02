@@ -1,0 +1,32 @@
+EXPLORATORIO post-hoc · tratamiento premio_desacoplado (premio en fase INCONTROLABLE)
+Matriz 3x3, * = emparejado. Semillas de calibración (0, 1, 2, 3, 4, 5).
+
+[engagement = σ(C·R)]:
+  mec/trat                control  premio_desacoplado               sesgo
+  seligman                  0.87*               0.37                0.69 
+  lewinsohn                 0.84                0.38*               0.58 
+  beck                      0.53                0.31                0.97*
+    seligman: emparejado=0.869  max_cruzado=0.691  margen=+0.178  [OK]
+    lewinsohn: emparejado=0.376  max_cruzado=0.842  margen=-0.466  [NO domina]
+    beck: emparejado=0.974  max_cruzado=0.532  margen=+0.442  [OK]
+
+[latente C (locus de control)]:
+  mec/trat                control  premio_desacoplado               sesgo
+  seligman                  0.56*               0.18                0.46 
+  lewinsohn                 0.83                0.45*               0.80 
+  beck                      0.32                0.13                0.82*
+    seligman: emparejado=0.564  max_cruzado=0.459  margen=+0.104  [OK]
+    lewinsohn: emparejado=0.451  max_cruzado=0.835  margen=-0.384  [NO domina]
+    beck: emparejado=0.823  max_cruzado=0.321  margen=+0.502  [OK]
+
+[latente R (locus de premio)]:
+  mec/trat                control  premio_desacoplado               sesgo
+  seligman                  0.75*               0.40                0.60 
+  lewinsohn                 0.53                0.20*               0.25 
+  beck                      0.51                0.37                0.81*
+    seligman: emparejado=0.747  max_cruzado=0.599  margen=+0.148  [OK]
+    lewinsohn: emparejado=0.196  max_cruzado=0.534  margen=-0.338  [NO domina]
+    beck: emparejado=0.812  max_cruzado=0.515  margen=+0.298  [OK]
+
+Barrido de robustez SOLO fila Seligman (100 configs, semillas (0, 1, 2)):
+  control domina a premio_desacoplado en: 100% de las configuraciones   -> >80% (restaurada)
