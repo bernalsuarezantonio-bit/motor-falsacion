@@ -100,3 +100,36 @@ correcta para Seligman/Lewinsohn, pero su **especificidad cuantitativa** está
 limitada por el acoplamiento C·R. Una versión futura con canales de conducta
 separables (no un único producto) podría desacoplar las vías de recuperación; es
 una predicción arquitectónica, no un parche de parámetros.
+
+---
+
+## 3 · Apéndice retrospectivo (v2·M4) — el gatillo real de rumiación
+
+> Añadido al revisar `amplificar_rumiacion` durante v2·M4. NO modifica v1 (tag
+> `v1.0-formal-frozen` intacto): es una nota interpretativa sobre qué mide el
+> confirmatorio v1 a la luz de un bug encontrado en el código real.
+
+El gatillo de rumiación de v1 disparaba **solo con déficit de C y solo `if acted`**,
+en contra de su propio docstring ("C<C0 ó R<R0") y del constructo (Nolen-Hoeksema:
+la rumiación es cavilar **en lugar de** actuar, y responde al afecto negativo, no
+solo al de control). Efecto neto sobre v1: la rumiación estaba **SUBESTIMADA**, no
+sobreestimada — se apagaba justo en el régimen inhibido (donde debería ser más
+activa) e ignoraba el afecto de origen-premio.
+
+- **No invalida los resultados cualitativos.** En las quimeras, los iniciadores
+  generan déficit de C y el agente aún actúa a ratos, así que el gatillo *sí*
+  disparaba en las condiciones correctas y sobre el eje correcto (control). Con el
+  gatillo corregido (v2) se preservan la especificidad locus (rumiación potencia
+  control, no premio: lew+rum NO sube anhedonia) y "amplificador-no-iniciador".
+- **Sí obliga a matizar un resultado cuantitativo secundario.** La superaditividad
+  subclínica (Beck β=0.4 + rumiación, "diátesis-estrés en miniatura") se midió en
+  v1 con una rumiación demasiado débil (sub-firing). Con el gatillo corregido la
+  interacción sigue siendo superaditiva, pero el **margen concreto** reportado en
+  v1 era en parte artefacto del sub-firing **y** del techo de saturación (con la
+  inducción por defecto de 200 pasos, la desesperanza de la quimera satura ~0.87).
+  Verificado en v2 (semillas 0–5): la superaditividad estricta reaparece con
+  holgura fuera del techo (inducción moderada: margen +0.25…+0.37) y solo colapsa
+  en el régimen saturado. Ese margen no debe citarse como hallazgo cuantitativo
+  robusto de v1; la dirección (superaditiva) sí se sostiene.
+- **A re-verificar en v2·M2:** la robustez de la quimera (85% en el barrido §1) se
+  calculó con el gatillo antiguo; recalcular bajo el corregido.
