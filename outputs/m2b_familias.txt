@@ -1,0 +1,141 @@
+==============================================================================
+M2b · CARACTERIZACIÓN CON VENTANA DE MEDIDA LIMPIA (W_clean=600)
+Motor congelado v2.0-mechanism-frozen (src/motor intacto). Semillas 0-99; 100-199 INTACTAS.
+W_clean derivado del t_rec del agente SANO (más lento: distribuida R, 373) + 50% margen.
+Recuperación asimétrica del motor: C rápido (limpio a 200) / R lento (~373).
+==============================================================================
+
+########## MEDIDA-v1 (referencia) ##########
+
+----- control -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.16    0.22    0.35    0.00   OK
+    seligman      0.09    0.83    0.70    0.00   OK
+    lewinsohn     0.67    0.25    0.62    0.00   OK
+    rumiacion     0.13    0.43    0.48    0.00   OK
+    beck          0.05    0.81    0.65    0.66   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- distribuida -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.34    0.16    0.32    0.00   ROMPE anhedonia
+    seligman      0.05    0.79    0.53    0.00   OK
+    lewinsohn     0.74    0.17    0.51    0.00   OK
+    rumiacion     0.29    0.30    0.40    0.00   OK
+    beck          0.03    0.80    0.52    0.68   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- intermitente -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.22    0.17    0.21    0.00   OK
+    seligman      0.05    0.78    0.53    0.00   OK
+    lewinsohn     0.74    0.16    0.48    0.00   OK
+    rumiacion     0.28    0.24    0.34    0.00   OK
+    beck          0.04    0.78    0.53    0.68   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- cronica_difusa -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.49    0.42    0.50    0.00   ROMPE anhedonia,pasividad
+    seligman      0.11    0.86    0.80    0.00   OK
+    lewinsohn     0.53    0.40    0.55    0.00   OK
+    rumiacion     0.44    0.46    0.54    0.00   OK
+    beck          0.14    0.83    0.81    0.69   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+==============================================================================
+BARRIDO parámetros-molestia (N=40 configs, semillas (0, 1, 2)):
+==============================================================================
+familia         DISOCfull   sel   lew  beck |   inert  ampl.b  eros.c noColap
+control               82%   85%  100%   98% |     98%     80%     92%     98%
+distribuida           70%   75%  100%   82% |     98%     92%     98%     98%
+intermitente          72%   72%  100%   88% |     98%     92%     90%    100%
+cronica_difusa        68%   70%  100%   85% |     98%     95%     92%     98%
+  b=rum_eng>sel_eng · c=rum_des<sel_des · noColap=rum_C_final>0.10 (guardián directo del runaway erosión→inhibición)
+  <90% control.ampl-b (80%, 8 fallos): región r=0.64 cost=0.47 g=0.81
+
+==============================================================================
+MARGEN SUPERADITIVO (desesperanza) por familia y L — SOLO MEDIR:
+==============================================================================
+familia             L=60     L=80    L=100    L=120
+control           -0.019   +0.003   +0.076   -0.011
+distribuida       +0.065   +0.042   -0.014   +0.070
+intermitente      +0.078   +0.081   +0.040   +0.068
+cronica_difusa    +0.073   +0.093   +0.144   +0.139
+
+########## MEDIDA-LIMPIA (W_clean=600) ##########
+
+----- control -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.15    0.16    0.15    0.00   OK
+    seligman      0.08    0.58    0.44    0.00   OK
+    lewinsohn     0.76    0.15    0.52    0.00   OK
+    rumiacion     0.14    0.17    0.20    0.00   OK
+    beck          0.05    0.71    0.48    0.68   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- distribuida -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.15    0.18    0.16    0.00   OK
+    seligman      0.07    0.64    0.38    0.00   OK
+    lewinsohn     0.75    0.16    0.48    0.00   OK
+    rumiacion     0.16    0.17    0.19    0.00   OK
+    beck          0.06    0.71    0.43    0.69   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- intermitente -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.16    0.16    0.10    0.00   OK
+    seligman      0.08    0.64    0.38    0.00   OK
+    lewinsohn     0.74    0.16    0.47    0.00   OK
+    rumiacion     0.16    0.16    0.14    0.00   OK
+    beck          0.05    0.70    0.44    0.69   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+----- cronica_difusa -----
+  matriz mecanismo x dimensión (media semillas 0-5):
+    mech         anhed   deses   pasiv   negat   firma vs prereg
+    null          0.15    0.17    0.15    0.00   OK
+    seligman      0.07    0.66    0.37    0.00   OK
+    lewinsohn     0.74    0.16    0.48    0.00   OK
+    rumiacion     0.15    0.17    0.14    0.00   OK
+    beck          0.06    0.69    0.42    0.69   OK
+  doble disociación (punto): seligman=OK lewinsohn=OK beck=OK  FULL=SI
+
+==============================================================================
+BARRIDO parámetros-molestia (N=40 configs, semillas (0, 1, 2)):
+==============================================================================
+familia         DISOCfull   sel   lew  beck |   inert  ampl.b  eros.c noColap
+control               95%   98%  100%   98% |     98%     95%     95%    100%
+distribuida           85%   88%  100%   98% |     98%     95%     98%    100%
+intermitente          90%   92%  100%   98% |     98%     92%     92%    100%
+cronica_difusa        85%   85%  100%   95% |     98%     98%     98%    100%
+  b=rum_eng>sel_eng · c=rum_des<sel_des · noColap=rum_C_final>0.10 (guardián directo del runaway erosión→inhibición)
+
+==============================================================================
+MARGEN SUPERADITIVO (desesperanza) por familia y L — SOLO MEDIR:
+==============================================================================
+familia             L=60     L=80    L=100    L=120
+control           +0.005   +0.019   -0.007   +0.018
+distribuida       -0.004   +0.014   -0.004   +0.004
+intermitente      -0.003   -0.005   +0.007   -0.019
+cronica_difusa    +0.006   -0.006   -0.002   +0.003
+
+==============================================================================
+TABLA COMPARATIVA — medida-v1 vs medida-limpia (W_clean=600), por familia
+==============================================================================
+familia        |   null OFF   |  DISOC full  |    sel row   |    lew row   
+               |    v1 limpia|    v1 limpia|    v1 limpia|    v1 limpia
+control        |   OFF    OFF|   82%    95%|   85%    98%|  100%   100%
+distribuida    |    NO    OFF|   70%    85%|   75%    88%|  100%   100%
+intermitente   |   OFF    OFF|   72%    90%|   72%    92%|  100%   100%
+cronica_difusa |    NO    OFF|   68%    85%|   70%    85%|  100%   100%
+
+  rumiación (inert / ampl-b / eros-c / noColap) y superaditivo L=60-120 en las secciones de detalle.

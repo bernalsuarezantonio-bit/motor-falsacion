@@ -40,6 +40,17 @@ MECANISMO (etapa 1 de 2)**:
   se congelan hipótesis, umbrales y criterios de falsación, y solo entonces se
   tocan las **semillas 100–199** (reservadas e intactas hasta ese hito).
 
+**Declaración de cambio de MEDIDA (M2b, post-freeze etapa 1 — NO es cambio de
+motor).** La definición de la VENTANA DE MEDIDA del fenotipo se corrigió en M2b:
+ventana limpia post-adversidad **W_clean=600**, derivada a priori del tiempo de
+recuperación del agente SANO (t_rec de null; el más lento es R en distribuida, 373;
+×1.5 margen → 600), por fidelidad al constructo (**déficit persistente = rasgo**, no
+reactividad a adversidad en curso = estado). Esto NO toca mecanismos, reglas ni
+canales: el freeze de etapa 1 cubre el MOTOR, no la MEDIDA. `src/motor` intacto
+(verificado: `git diff v2.0-mechanism-frozen -- src/motor/` vacío). Se declara aquí
+explícitamente para no cambiar la medida en silencio. Dato del motor (para el paper):
+**recuperación asimétrica** C rápido (limpio a 200) / R lento (~373).
+
 ## El diagnóstico que motiva el v2 (de `docs/HALLAZGOS.md`, en `main`)
 
 El confirmatorio y el barrido de robustez mostraron que la **doble disociación por
@@ -277,5 +288,30 @@ confirmatorio.
   - **Hipótesis de Seligman:** parcialmente confirmada — la firma (desesperanza)
     emerge igual sin concentración, pero su separabilidad por tratamiento se degrada
     (85%→70-75%). Concentración no necesaria para generar, sí ayuda a separar.
-- _(M2b — corrección de MEDIDA: ventana limpia post-adversidad; pendiente)_
-- _(pendiente M3)_
+- **M2b (corrección de MEDIDA) — hecho.** `scripts/run_m2b_familias.py`, tablas y
+  comparativa lado a lado en `outputs/m2b_familias.txt`. Motor intacto. Ventana limpia
+  W_clean=600 (ver Declaración arriba). Protocolo pre-fijado con el usuario: (1)
+  caracterizada la recuperación de null (t_rec robusto: control 129, intermitente 164,
+  crónica 339, distribuida 373); (2) W derivada del sano + 50% margen (no del mínimo
+  que pasa); (3) validación bilateral OK — null OFF en las 4 Y los 3 trastornos
+  mantienen su locus con ventana larga (déficit = RASGO, no estado: no se lavan).
+  **Comparativa medida-v1 → medida-limpia (la caída a ~70% era en gran parte ARTEFACTO
+  DE MEDIDA):**
+  - null: distribuida/crónica NO-OFF → **OFF en las 4** (contaminación resuelta).
+  - DISOC full: control 82→95%, distribuida 70→85%, intermitente 72→90%, crónica
+    68→85%. Fila Seligman: 85→98 / 75→88 / 72→92 / 70→85%. Lewinsohn 100% siempre.
+    → **la disociación es robusta (~85–95%) en TODAS las estructuras**; queda un
+    gradiente residual leve (control>crónica), no una condicionalidad fuerte.
+  - rumiación: el flag de M2 (`control.ampl-b` 80%) TAMBIÉN era artefacto → ahora
+    92–98% en todas; inerte 98%, no-colapso 100%. Propiedades sólidas.
+  - superaditivo: con medida limpia queda **≈0 en TODAS las familias y L** (±0.02).
+    La "superaditividad fuera del bloque" de M2 (crónica +0.14) era artefacto de la
+    ventana contaminada → **refuerza** la predicción de signo invertido de M1: el
+    multicanal debilita la superaditividad quimérica de forma UNIFORME (no
+    dependiente de estructura). Operacionaliza mejor esa predicción para el prereg.
+  - **Veredicto Seligman:** con medida fiel al constructo, la concentración **no** es
+    necesaria ni para generar ni para separar por tratamiento (fila 85–98%); la
+    aparente dependencia de estructura era medida, no teoría.
+  - PARADA: cuadro comparativo entregado; se decide con el usuario qué entra al
+    preregistro antes de M3.
+- _(pendiente M3 — no arrancar sin OK)_
