@@ -71,3 +71,32 @@ MEDIDA (protocolo, entra al prereg como método)
 Nada aquí está fijado. Con estos números redactamos juntos el documento de
 preregistro; solo tras sellarlo se tocan las semillas 100-199.
 --------------------------------------------------------------------------------
+
+================================================================================
+C · VALIDACIÓN POR FAMILIA de los umbrales candidatos (pre-prereg, 1000 semillas
+    por familia, medida limpia W=600). Detalle completo: bandas_por_familia.txt
+================================================================================
+Motivo: las bandas de A se calibraron SOLO en mundo bloque; el prereg aplica a las
+4 familias. Aquí se validan las 4.
+
+RESULTADO — las distribuciones SEPARAN en las 4 familias (todos los gaps p1trast-p99null
+positivos; peor caso desesperanza crónica +0.145). PERO un umbral CANDIDATO no cae
+dentro del gap en todas:
+
+  - anhedonia on_min ~0.55  -> SEPARA en las 4 (null p99 <=0.44 < 0.55 < lew p1=0.70). OK.
+  - pasividad off_max ~0.45 -> null OFF en las 4 (null pasiv p99 <=0.41). OK.
+  - desesperanza on_min ~0.40 -> NO separa en 2 familias: la cola INFERIOR de Seligman
+    baja por debajo de 0.40 en distribuida (sel des p1=0.395) y crónica (p1=0.354).
+    El gap sigue siendo POSITIVO (null des p99~0.21 < sel p1~0.35), pero el valor 0.40
+    quedaría por ENCIMA del p1 de Seligman en esas 2 familias -> ~1% de casos Seligman
+    caerían OFF. La familia peor es crónica_difusa (sel des p1=0.354).
+
+NB metodológico: Seligman·desesperanza es la única celda con esta sensibilidad
+(su cola inferior se ensancha con adversidad no-concentrada; coherente con el
+gradiente residual de robustez de la disociación). Lewinsohn·anhedonia y Beck·
+negatividad son planas entre familias (p1 = 0.70 y 0.67-0.69 en las 4).
+
+NO se mueve ningún umbral aquí: el valor de on_min para desesperanza (y si se fija
+por-familia o global) se decide en la redacción del prereg, con esta distribución
+a la vista.
+================================================================================
