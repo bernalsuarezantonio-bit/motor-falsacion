@@ -314,4 +314,12 @@ confirmatorio.
     aparente dependencia de estructura era medida, no teoría.
   - PARADA: cuadro comparativo entregado; se decide con el usuario qué entra al
     preregistro antes de M3.
+- **2×2 arquitectura×medida (control, solo lectura) — hecho.**
+  `outputs/tabla_2x2_superaditividad.txt`. Desconfunde el debilitamiento superaditivo:
+  midiendo con el MISMO harness las 4 celdas (single-channel 207fbbf vs multicanal
+  motor-v2 × medida vieja vs limpia W=600), la superaditividad **es de RASGO** (cell 2:
+  single-channel la CONSERVA con medida limpia, max +0.36) y la **suprime la
+  ARQUITECTURA** (cell 4 multicanal ≈0). → predicción de signo invertido = arquitectónica,
+  entra al prereg blindada. Comparación read-only sobre 207fbbf en worktree aparte (ya
+  eliminado); `src/motor` de motor-v2 intacto; 100-199 intactas.
 - _(pendiente M3 — no arrancar sin OK)_

@@ -1,0 +1,35 @@
+================================================================================
+2x2 · ATRIBUCIÓN DE LA SUPERADITIVIDAD QUIMÉRICA (comparación de control, solo lectura)
+================================================================================
+Objetivo: desconfundir las DOS cosas que cambiaron entre v1 y M2b —arquitectura
+(canal único -> multicanal) y medida (ventana vieja -> limpia W=600)— para atribuir
+el debilitamiento de la superaditividad.
+
+Métrica: margen superaditivo ESTRICTO en desesperanza = def_quim - (def_beck + def_rum),
+con Beck β=0.4 subclínico + rumiación. Mundo BLOQUE. L=60/80/100/120. Semillas 0-5.
+Mismo harness de medida en las 4 celdas; solo varían MOTOR y VENTANA.
+Motores: single-channel = commit 207fbbf (M4, worktree read-only, eliminado tras medir);
+         multicanal    = motor-v2 (M1/M2b). src/motor de motor-v2 INTACTO.
+
+                         medida-VIEJA (prueba=200)          medida-LIMPIA (prueba=600)
+single-channel (M4)      +0.354 +0.372 +0.256 +0.245        +0.149 +0.280 +0.294 +0.359
+                         [cell 1: max +0.372]               [cell 2: max +0.359]
+multicanal    (M1/M2b)   -0.019 +0.003 +0.076 -0.011        +0.005 +0.019 -0.007 +0.018
+                         [cell 3: max +0.076]               [cell 4: max +0.019]
+
+--------------------------------------------------------------------------------
+LECTURA
+--------------------------------------------------------------------------------
+- Fijando la MEDIDA y cambiando la ARQUITECTURA (columna a columna, fila->fila):
+  single->multicanal MATA la superaditividad con medida vieja (+0.37 -> +0.08) Y con
+  medida limpia (+0.36 -> +0.02).
+- Fijando la ARQUITECTURA y cambiando la MEDIDA (fila, columna a columna): NO la mata
+  (single-channel la conserva fuerte, +0.37 -> +0.36, todas >+0.14; multicanal sigue ≈0).
+- => El factor que ELIMINA la superaditividad es el DESACOPLE MULTICANAL, no la medida
+  de persistencia. La superaditividad quimérica es un fenómeno de RASGO (sobrevive la
+  ventana limpia en el motor single-channel) que la arquitectura de canales separables
+  SUPRIME.
+
+CONCLUSIÓN: la predicción de signo invertido ("el multicanal debilita la superaditividad
+quimérica respecto a v1") es ARQUITECTÓNICA y entra al preregistro blindada — el 2x2 la
+demuestra, desconfundida de la corrección de medida.
