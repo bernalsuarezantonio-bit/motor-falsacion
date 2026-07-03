@@ -249,5 +249,33 @@ confirmatorio.
       v1"; el acoplamiento C·R de v1 la inflaba).
   - **Punto de parada respetado:** matriz + barrido de Seligman entregados; NO se ha
     congelado ni preregistrado nada (pendiente de tu visto bueno). M1 sin commitear.
-- _(pendiente M2 — no empezar: primero freeze/prereg de la doble disociación robusta)_
+- **M2 (robustez estructural del mundo) — hecho [medida-v1], suite verde.** Tooling
+  EXTERNA en `scripts/run_m2_familias.py` (generadores de mundo como schedules de
+  `phases`; barrido monkeypatchea coste/dosis en runtime y restaura). `git diff
+  v2.0-mechanism-frozen -- src/motor/` vacío: motor intacto. Cuatro familias de
+  mundo: control(bloque) · distribuida(misma masa, aleatoria) · intermitente(rachas
+  +recuperación) · cronica_difusa(30% sostenido). Semillas 0-99 exploratorias;
+  100-199 intactas. Tablas en `outputs/m2_familias.txt`. Umbrales DESCRIPTIVOS.
+  Hallazgos (medida-v1):
+  - **Firmas discriminantes aguantan en las 4 familias** (Seligman→desesperanza,
+    Lewinsohn→anhedonia, Beck→negatividad).
+  - **HALLAZGO: el chequeo de falso positivo (null) se contamina** sin ventana
+    limpia — null gana anhedonia en distribuida (0.34) y anhedonia+pasividad en
+    crónica difusa (~0.49/0.50): con adversidad en la ventana de medida, un agente
+    sano puntúa como deprimido. Interacción mundo×medida, no bug de mecanismo.
+    → motiva **M2b** (corrección de MEDIDA).
+  - **Doble disociación: el 83% es específico del bloque.** DISOC full: control 82%,
+    distribuida 70%, intermitente 72%, crónica 68%. Erosión concentrada en la fila
+    de **Seligman** (85%→70-75%); Lewinsohn 100% en todas; Beck 98%→82-88%.
+  - **Rumiación re-validada:** inerte 98% y no-colapso (rum_C_final>0.10) 98-100% en
+    todas → el bucle erosión→inhibición NO se desboca. Único <90%: `control.ampl-b`
+    (rum_eng>sel_eng) 80%, localizado en r≈0.64/cost≈0.47/g≈0.81 (margen se estrecha
+    con Seligman máximo + r alto; no es runaway). Reportado + localizado, no arreglado.
+  - **Superaditividad (solo medida):** más débil en el bloque (marginal/negativa) y
+    más fuerte fuera (crónica difusa +0.07..+0.14). La predicción de signo invertido
+    de M1 es DEPENDIENTE de la estructura del mundo.
+  - **Hipótesis de Seligman:** parcialmente confirmada — la firma (desesperanza)
+    emerge igual sin concentración, pero su separabilidad por tratamiento se degrada
+    (85%→70-75%). Concentración no necesaria para generar, sí ayuda a separar.
+- _(M2b — corrección de MEDIDA: ventana limpia post-adversidad; pendiente)_
 - _(pendiente M3)_
