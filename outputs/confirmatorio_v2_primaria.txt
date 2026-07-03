@@ -1,0 +1,12 @@
+====================================================================================
+CONFIRMATORIO v2 · §3 PRIMARIA — doble disociación completa por familia
+config_seed=2026, 1000 configs/familia (espacio RANGOS de M3), medida limpia W=600.
+Semillas de agente: bloque 100-199 (3/config, rotando). Vara sellada: FULL >= 75% por familia.
+====================================================================================
+familia           FULL%  selRow%  lewRow% beckRow%   veredicto §3
+control           85.9%    87.2%    99.8%    97.0%   (a) CONFIRMADA
+distribuida       82.5%    83.4%   100.0%    96.3%   (a) CONFIRMADA
+intermitente      83.3%    84.5%   100.0%    96.1%   (a) CONFIRMADA
+cronica_difusa    81.5%    82.1%   100.0%    96.0%   (a) CONFIRMADA
+
+VEREDICTO GLOBAL §3: CONFIRMADA (FULL>=75% en las 4)

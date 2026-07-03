@@ -1,0 +1,12 @@
+====================================================================================
+CONFIRMATORIO v2 · §4 SECUNDARIA — supresión superaditiva (multicanal)
+Rejilla β×r 14x14 de M3, mundo bloque, medida limpia W=600, semillas de agente 100-199 (todas).
+Margen = max sobre L=60-120 de def_quim-(def_beck+def_rum), desesperanza. Criterios sellados:
+  principal: mediana < 0.05 ; secundario estricto: frac(margen>0.15) = 0%
+====================================================================================
+rejilla 14x14: margen range -0.0023 .. +0.1124
+  MEDIANA del margen = +0.0109   (criterio principal: < 0.05 -> CUMPLE)
+  frac(margen > 0.15) = 0.0%       (criterio estricto: = 0% -> CUMPLE)
+  (frac(margen > 0.05) = 15.3%, informativo)
+
+VEREDICTO §4: SUPRESIÓN confirmada (ambos criterios)
