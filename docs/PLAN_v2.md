@@ -17,6 +17,29 @@
   perturbación específica; el nulo no genera fenotipo. Si una tarea empuja a
   violarlos, PARA y anótalo aquí.
 
+## Freeze en DOS ETAPAS (invariante de proceso v2 — no negociable)
+
+Desde el tag **`v2.0-mechanism-frozen`** (commit de M1) rige un **FREEZE DE
+MECANISMO (etapa 1 de 2)**:
+
+- **Congelado:** mecanismos (`mechanisms.py`), reglas de actualización, y la
+  arquitectura de canales (`policy.py` / `loop.py`: los dos canales, la atribución
+  de señal, la firma de mecanismos). **NINGÚN cambio al motor, pase lo que pase en
+  M2/M3.**
+- **M2 y M3 son CARACTERIZACIÓN sobre motor congelado:** varían mundos, fases y
+  parámetros-molestia (en runtime, restaurando), NUNCA el motor. La tooling de
+  barrido monkeypatchea en memoria y restaura; no edita las fuentes congeladas.
+- **Regla dura:** si M2 o M3 revelan un problema que PARECE exigir tocar el motor
+  (un mecanismo, una regla, o la arquitectura de canales), **NO se toca**. Se
+  REPORTA y se PARA para discusión. Un cambio de mecanismo post-freeze invalidaría
+  la etapa 1: habría que **declararlo explícitamente y re-taggear**, nunca hacerlo
+  en silencio. "Que M2/M3 salgan mejor" no es justificación para tocar el motor;
+  eso sería el rigging que todo el proyecto existe para evitar.
+- **Etapa 2 (pendiente):** el **freeze de CRITERIOS** y el **preregistro v2** se
+  harán DESPUÉS de M2/M3, con base densa (caracterización completa). Solo entonces
+  se congelan hipótesis, umbrales y criterios de falsación, y solo entonces se
+  tocan las **semillas 100–199** (reservadas e intactas hasta ese hito).
+
 ## El diagnóstico que motiva el v2 (de `docs/HALLAZGOS.md`, en `main`)
 
 El confirmatorio y el barrido de robustez mostraron que la **doble disociación por
