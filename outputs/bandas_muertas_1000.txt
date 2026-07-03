@@ -1,0 +1,47 @@
+==========================================================================================
+BANDAS MUERTAS · distribuciones densas N=1000 semillas exploratorias (0-999), medida limpia W=600, mundo bloque
+Percentiles por mecanismo × dimensión. Umbrales v1 (off_max,on_min): anhedonia=(0.24, 0.28), desesperanza=(0.45, 0.55), pasividad=(0.35, 0.45), negatividad=(0.25, 0.45)
+==========================================================================================
+
+--- null ---
+    dim               p1     p5    p50    p95    p99     media
+    anhedonia      0.093  0.109  0.154  0.226  0.439     0.163
+    desesperanza   0.100  0.116  0.150  0.191  0.203     0.152
+    pasividad      0.093  0.109  0.168  0.314  0.413     0.183
+    negatividad    0.000  0.000  0.000  0.000  0.000     0.000
+
+--- seligman ---
+    dim               p1     p5    p50    p95    p99     media
+    anhedonia      0.026  0.033  0.061  0.112  0.193     0.067
+    desesperanza   0.433  0.496  0.662  0.795  0.833     0.657
+    pasividad      0.342  0.384  0.473  0.633  0.708     0.483
+    negatividad    0.000  0.000  0.000  0.000  0.000     0.000
+
+--- lewinsohn ---
+    dim               p1     p5    p50    p95    p99     media
+    anhedonia      0.701  0.717  0.754  0.786  0.798     0.753
+    desesperanza   0.102  0.115  0.152  0.193  0.209     0.153
+    pasividad      0.494  0.502  0.530  0.571  0.598     0.533
+    negatividad    0.000  0.000  0.000  0.000  0.000     0.000
+
+--- rumiacion ---
+    dim               p1     p5    p50    p95    p99     media
+    anhedonia      0.090  0.106  0.153  0.225  0.435     0.161
+    desesperanza   0.101  0.116  0.156  0.220  0.342     0.161
+    pasividad      0.122  0.144  0.237  0.417  0.526     0.254
+    negatividad    0.000  0.000  0.000  0.000  0.000     0.000
+
+--- beck ---
+    dim               p1     p5    p50    p95    p99     media
+    anhedonia      0.031  0.037  0.054  0.085  0.164     0.058
+    desesperanza   0.629  0.649  0.702  0.759  0.788     0.702
+    pasividad      0.392  0.412  0.481  0.631  0.753     0.495
+    negatividad    0.671  0.673  0.680  0.685  0.687     0.680
+
+==========================================================================================
+SEPARABILIDAD null-OFF vs trastorno-ON en su locus (base para fijar umbrales)
+==========================================================================================
+    locus           null p95  null p99 |   trast p5  trast p1 |   gap(p99null→p1trast)
+    desesperanza       0.191     0.203 |      0.496     0.433 |                 +0.231  (SEPARADAS)
+    anhedonia          0.226     0.439 |      0.717     0.701 |                 +0.262  (SEPARADAS)
+    negatividad        0.000     0.000 |      0.673     0.671 |                 +0.671  (SEPARADAS)

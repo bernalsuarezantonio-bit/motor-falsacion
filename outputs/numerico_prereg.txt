@@ -1,0 +1,73 @@
+================================================================================
+NÚMEROS CANDIDATOS PARA EL PREREGISTRO v2  (M3 · calibración masiva)
+================================================================================
+Motor congelado v2.0-mechanism-frozen (src/motor intacto). Medida limpia W=600 en
+todo M3. Semillas exploratorias 0-999; 100-199 (confirmatorias) INTACTAS.
+ESTOS SON CANDIDATOS, no criterios fijados: los umbrales se derivan de la SEPARACIÓN
+real entre distribuciones (null vs trastorno), no se preseleccionan para pasar nada.
+Fuentes: bandas_muertas_1000.txt, region_robustez_disociacion.{txt,png},
+region_superaditividad.{txt,png}.
+
+--------------------------------------------------------------------------------
+A · UMBRALES ON/OFF CANDIDATOS (base: 1000 semillas, mundo bloque, medida limpia)
+--------------------------------------------------------------------------------
+Criterio: on_min por ENCIMA del p99 de null (falso positivo controlado incluso en
+la cola) y por DEBAJO del p1 del trastorno en su locus. off_max por encima del p99
+de null en las dimensiones que null debe negar.
+
+  dim            null p95/p99   trast-locus p1/p5   v1 (off,on)   CANDIDATO (off,on)   nota
+  desesperanza   0.191/0.203    sel 0.433/0.496     0.45,0.55     0.30, 0.40           v1 on_min=0.55 EXCLUYE ~5-10% de
+                                                                                       seligman (p5=0.496<0.55) -> bajar
+  anhedonia      0.226/0.439    lew 0.701/0.717     0.24,0.28     0.35, 0.55           v1 on_min=0.28 < null p99=0.439
+                                                                                       (cola) -> falso positivo -> SUBIR
+  negatividad    0.000/0.000    beck 0.671/0.673    0.25,0.45     0.25, 0.45 (igual)   separación trivial (+0.67); v1 vale
+  pasividad      0.314/0.413    (no discrimina)     0.35,0.45     0.45, 0.55           v1 off_max=0.35 < null p99=0.413
+                                                                                       -> subir para null OFF en la cola
+
+  Solapamientos: ninguno en los 3 loci primarios (gaps p99null->p1trast: desesperanza
+  +0.231, anhedonia +0.262, negatividad +0.671). La COLA de null en anhedonia
+  (p99=0.439) viene de la recuperación asimétrica C rápido / R lento (unas pocas
+  semillas con R aún subiendo a W=600); por eso el candidato sube on_min a 0.55.
+  desesperanza la COMPARTEN seligman y beck (locus libre en prereg): sel p50=0.662,
+  beck p50=0.702, ambos ON; lo que los separa es el TRATAMIENTO, no la firma.
+
+--------------------------------------------------------------------------------
+B · OPERACIONALIZACIÓN CANDIDATA DE LAS PREDICCIONES
+--------------------------------------------------------------------------------
+PRIMARIA — doble disociación por tratamiento ROBUSTA A LA ESTRUCTURA DEL MUNDO
+  Vara: por mecanismo, recuperación (engagement en 'post', ventana limpia W=600) del
+        tratamiento EMPAREJADO > máx de los cruzados (dominancia diagonal por fila);
+        FULL = las 3 filas. Familias: las 4 (control/distribuida/intermitente/crónica).
+  Robustez densa (1000 configs/familia sobre el espacio de parámetros-molestia):
+        FULL: control 89% · distribuida 83% · intermitente 82% · crónica 80%.
+        Por fila: Lewinsohn 100% (todas) · Beck 95-98% · SELIGMAN 81-90% (la sensible).
+        Plano de dosis FORZAR×PREMIO_EXTRA (otros params al default): disociación en
+        97-100% de la rejilla -> el plano de tratamiento es robusto.
+        Fallos localizados: cost alto (~0.47) + PREMIO_EXTRA alto (~1.2) a la vez
+        (residuo de sobre-recuperación de Seligman por el premio en extremos).
+  HALLAZGO DENSO (informativo, NO suavizado): con base densa la robustez es 80-89%,
+        algo MENOR que el 85-95% de la estimación dispersa (M2b, N=40). El gradiente
+        residual control(89%)>crónica(80%) es real, no artefacto. Candidato de criterio
+        prereg: "FULL >= 80% del espacio en las 4 familias" (a fijar juntos).
+
+SECUNDARIA (signo INVERTIDO) — el multicanal SUPRIME la superaditividad quimérica
+  Vara: max sobre L=60-120 del margen superaditivo estricto en desesperanza
+        (Beck β + rumiación), mundo bloque, medida limpia.
+  Multicanal (M1/M2b): mediana +0.016, max +0.117, frac>0.05 = 14%, frac>0.15 = 0%
+        -> SUPRIMIDA a ≈0 en casi toda la región beta×r (residuo ≤+0.12 en extremos).
+  Referencia single-channel (207fbbf): mediana +0.327, max +0.602, frac>0.05 = 77%,
+        frac>0.15 = 66% -> superaditividad en REGIÓN AMPLIA.
+  Es fenómeno REGIONAL, no punto (2×2 ya mostró que es arquitectónico, no de medida).
+  Candidato de criterio prereg: "margen multicanal <= 0.05 en >=85% del espacio, con
+  single-channel > 0.15 en la mayoría" (a fijar juntos).
+
+MEDIDA (protocolo, entra al prereg como método)
+  Ventana limpia post-adversidad W_clean=600, derivada A PRIORI del tiempo de
+  recuperación del agente SANO (t_rec de null; el más lento: R en distribuida, 373;
+  ×1.5 margen). Fenotipo = PERSISTENCIA (rasgo), medido tras cesar la adversidad.
+  Dato del motor: recuperación ASIMÉTRICA C rápido (~200) / R lento (~373).
+
+--------------------------------------------------------------------------------
+Nada aquí está fijado. Con estos números redactamos juntos el documento de
+preregistro; solo tras sellarlo se tocan las semillas 100-199.
+--------------------------------------------------------------------------------

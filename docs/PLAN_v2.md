@@ -322,4 +322,27 @@ confirmatorio.
   ARQUITECTURA** (cell 4 multicanal ≈0). → predicción de signo invertido = arquitectónica,
   entra al prereg blindada. Comparación read-only sobre 207fbbf en worktree aparte (ya
   eliminado); `src/motor` de motor-v2 intacto; 100-199 intactas.
-- _(pendiente M3 — no arrancar sin OK)_
+- **M3 (calibración masiva) — hecho.** Motor intacto; medida limpia W=600; semillas
+  0-999 exploratorias, 100-199 INTACTAS. Entregables en `outputs/`:
+  `bandas_muertas_1000.txt`, `region_robustez_disociacion.{txt,png}`,
+  `region_superaditividad.{txt,png}`, `numerico_prereg.txt` (consolidado). Scripts
+  externos `scripts/run_m2b_familias.py` (reutilizado) + generadores en scratchpad
+  (bandas/region/superad). Compute: 10^4-10^5 evals completas ~4h aquí, así que la
+  densidad se puso en configs (barrido 1000/familia = 25× M2) + heatmaps; declarado.
+  Resultados candidatos (NO fijados):
+  - **Bandas (1000 semillas):** separación limpia null-OFF vs trastorno-ON en los 3
+    loci. Ajustes candidatos vs v1: desesperanza on_min 0.55→~0.40 (v1 excluía sel
+    p5=0.496); anhedonia on_min 0.28→~0.55 (cola de null p99=0.439 por recuperación R
+    lenta); pasividad off_max 0.35→~0.45. Detalle/percentiles en el .txt.
+  - **Robustez disociación (densa):** FULL 80-89% (control 89 > crónica 80), fila
+    Seligman 81-90% la sensible, Lewinsohn 100%. **HALLAZGO informativo (no suavizado):
+    con base densa es 80-89%, algo MENOR que el 85-95% disperso de M2b**; el gradiente
+    residual Seligman es real. Fallos localizados en cost alto + PREMIO_EXTRA alto.
+  - **Superaditividad (región):** multicanal ≈0 (mediana +0.016, frac>0.05=14%, max
+    +0.117) vs single-channel amplio (mediana +0.327, frac>0.05=77%, max +0.602). La
+    supresión es REGIONAL y robusta (consistente con el 2×2 arquitectónico).
+  - `numerico_prereg.txt` propone umbrales candidatos con justificación distribucional
+    y la vara+rango+familia de cada predicción, para redactar el prereg juntos.
+  - PARADA: entregables completos → se redacta el preregistro con el usuario; solo tras
+    sellarlo se tocan las 100-199. NB: `outputs/*.png` está en .gitignore (heatmaps
+    generados localmente; decidir si se versionan).

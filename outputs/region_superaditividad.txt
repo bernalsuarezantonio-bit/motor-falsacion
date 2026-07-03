@@ -1,0 +1,11 @@
+========================================================================================
+REGIÓN DE SUPERADITIVIDAD · multicanal (M1/M2b) vs single-channel (207fbbf, referencia)
+Rejilla beta×r, mundo bloque, medida limpia W=600, semillas 0-5. Valor = max sobre L=60-120 del
+margen superaditivo estricto en desesperanza (Beck β + rumiación). Confirma REGIÓN, no punto.
+========================================================================================
+  multicanal      rejilla 14x14  margen range -0.009..+0.117  | frac>0.05=14%  frac>0.15=0%  mediana=+0.016
+  single-channel  rejilla 10x10  margen range -0.001..+0.602  | frac>0.05=77%  frac>0.15=66%  mediana=+0.327
+
+LECTURA: single-channel es superaditivo en una REGIÓN AMPLIA (frac>0.05 alta, hasta +0.60);
+multicanal lo SUPRIME a ≈0 en casi toda la región (residuo ≤+0.12 solo en extremos de beta/r).
+La supresión es un fenómeno REGIONAL robusto, no un punto único. Predicción de signo invertido: confirmada.

@@ -1,0 +1,18 @@
+============================================================================================
+REGIÓN DE ROBUSTEZ · DOBLE DISOCIACIÓN (medida limpia W=600). Barrido aleatorio N=1000 configs/familia, semillas (0, 1, 2).
+NB: 10^4-10^5 evals completas ~4h en este entorno; densidad puesta en configs (25x M2). Umbrales DESCRIPTIVOS.
+============================================================================================
+familia         DISOCfull   selR   lewR  beckR   localización fallos (mediana params)
+control               89%    90%   100%    98%   cost=0.46, g=0.80, PREMIO_EXTRA=1.23, FORZAR=0.78
+distribuida           83%    84%   100%    96%   cost=0.47, g=0.77, PREMIO_EXTRA=1.19, FORZAR=0.79
+intermitente          82%    83%   100%    97%   cost=0.47, g=0.79, PREMIO_EXTRA=1.19, FORZAR=0.79
+cronica_difusa        80%    81%   100%    95%   cost=0.47, g=0.77, PREMIO_EXTRA=1.15, FORZAR=0.78
+
+============================================================================================
+HEATMAP 2D · FORZAR (dosis control) × PREMIO_EXTRA (dosis premio), otros params al default, 3 semillas.
+Valor = min-margen diagonal (min sobre filas de diagonal−maxcruzado). >0 = disociación se mantiene.
+============================================================================================
+  control         fracción de la rejilla con disociación (margen>0): 100%  (rango margen +0.04..+0.07)
+  distribuida     fracción de la rejilla con disociación (margen>0): 100%  (rango margen +0.03..+0.11)
+  intermitente    fracción de la rejilla con disociación (margen>0): 97%  (rango margen -0.00..+0.10)
+  cronica_difusa  fracción de la rejilla con disociación (margen>0): 100%  (rango margen +0.07..+0.09)
