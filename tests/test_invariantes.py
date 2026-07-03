@@ -238,6 +238,21 @@ def test_quimera_amplificador_especifico():
 # del iniciador (su fenotipo solo por debajo del umbral ON), la quimera con la
 # pareja de locus-control es SUPERADITIVA sobre la dimensión-locus. Se reporta;
 # la conclusión no cuelga de este margen (cuelga del criterio primario).
+#
+# v2·M1 — XFAIL POR HALLAZGO ESTRUCTURAL (no por bug). La superaditividad estricta
+# NO sobrevive a la arquitectura multicanal. En el mundo de canales desacoplados no
+# hay recuperación cruzada C·R, así que la rumiación debe ser AUTOLIMITADA (erosión
+# multiplicativa) para no colapsar el control en solitario (amplificador, no
+# iniciador); esa autolimitación debilita la composición de los dos empujes
+# intra-C. Diagnóstico + sonda pre-registrada de 2 formulaciones alternativas
+# (aditiva-con-corte, ancla-de-malestar) en docs/PLAN_v2.md (M1): NINGUNA logra a la
+# vez bounded-en-solitario Y superaditividad robusta; solo la aditiva pura la logra,
+# y esa colapsa. Es un TRADE-OFF de la arquitectura (el acoplamiento C·R de v1
+# inflaba esta superaditividad). Se prerregistra como predicción secundaria v2 con
+# signo INVERTIDO: "el multicanal debilita la superaditividad quimérica vs v1".
+@pytest.mark.xfail(reason="v2·M1: trade-off estructural — el multicanal debilita la "
+                          "superaditividad quimérica (ver docs/PLAN_v2.md, M1)",
+                   strict=False)
 def test_quimera_superaditiva_subclinica():
     if "rumiacion" not in _mechanisms():
         pytest.skip("mecanismo 'rumiacion' aún no registrado")

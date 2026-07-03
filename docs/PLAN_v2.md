@@ -187,6 +187,44 @@ confirmatorio.
     margen superaditivo secundario de v1 era en parte artefacto del sub-firing +
     techo. Nota redactada para `docs/HALLAZGOS.md` de main (pendiente de que el
     usuario decida añadirla; NO se escribe en main).
-- _(pendiente M1)_
-- _(pendiente M2)_
+- **M1 (conducta multicanal) — hecho, suite verde (18 passed, 2 skipped, 1 xfailed).**
+  Núcleo: `engagement = σ(C·R)` sustituido por DOS canales separables con atribución
+  de señal separada (policy.py / loop.py / mechanisms.py):
+  - INSTRUMENTAL `p_control = σ(k(C−cost))` → único que da señal de éxito → aprende C.
+  - CONSUMATORIO `p_reward = σ(k(R−cost))` → único que da premio → aprende R.
+  - Engagement observado = media de ambos canales. Firma de mecanismos →
+    `(state, d, acted_c, acted_r, success, reward)` (contrato de CLAUDE.md evolucionado
+    en v2; sin léxico sintomático — invariantes intactos). Constantes de política
+    `COST=0.40, K=8.0`.
+  - **Matriz discriminante:** coincide con preregistro (SÍ), loci más limpios que v1
+    (Seligman conserva R; Lewinsohn conserva C; disociación más nítida).
+  - **BARRIDO DE SELIGMAN (predicción central, CONFIRMADA):** 100 configs
+    parámetros-molestia, semillas calibración 0–2 (100–199 reservadas intactas). Doble
+    disociación completa **48%→83%** (≥80%); fila Seligman **62%→84%**; Lewinsohn
+    **70%→100%**; Beck 100%→96%; Seligman control>premio 85%; margen diagonal Seligman
+    mediana +0.183. La fuga premio→C desaparece con canales separables — geometría del
+    modelo de conducta, no parche de parámetros.
+  - **Rumiación reexaminada (herencia de M4) → EROSIÓN MULTIPLICATIVA del eje de
+    control** (`C *= 1−lr·r·af_neg`), autolimitada: en el mundo desacoplado (sin
+    recuperación cruzada C·R) la forma aditiva de M4 COLAPSA el control en solitario
+    (rumiación se vuelve iniciadora); la multiplicativa es amplificador acotado.
+  - **XFAIL estructural en `test_quimera_superaditiva_subclinica` (protocolo pre-fijado
+    con el usuario):**
+    - Diagnóstico (solo lectura): el multicanal NO mata la interacción intra-C (la
+      rumiación ADITIVA sigue superaditiva +0.096 en multicanal); la mata la
+      AUTOLIMITACIÓN que exige el desacople para no colapsar. Composición aditiva
+      fuerte (incr|beck 0.59 > incr|null 0.50) vs multiplicativa débil (0.11 vs 0.04).
+    - Sonda acotada, 2 formulaciones especificadas ANTES: (A) aditiva con corte por
+      umbral de activación; (B) relajación a ancla de malestar (1−af_neg). Requisitos:
+      no-iniciador + inerte + superaditividad estricta robusta L60–120, sin tocar
+      diales. RESULTADO: A y B cumplen no-iniciador e inerte, pero NINGUNA logra
+      superaditividad robusta (A máx +0.040; B ≈0). Solo la aditiva pura la logra, y
+      esa colapsa en solitario.
+    - Regla de decisión (fijada de antemano): ninguna cumple → xfail documentado +
+      freeze SIN más iteración; el trade-off se PREREGISTRA como predicción secundaria
+      v2 con signo INVERTIDO ("el multicanal debilita la superaditividad quimérica vs
+      v1"; el acoplamiento C·R de v1 la inflaba).
+  - **Punto de parada respetado:** matriz + barrido de Seligman entregados; NO se ha
+    congelado ni preregistrado nada (pendiente de tu visto bueno). M1 sin commitear.
+- _(pendiente M2 — no empezar: primero freeze/prereg de la doble disociación robusta)_
 - _(pendiente M3)_
