@@ -38,6 +38,12 @@ scripts/run_experiment.py      entrypoint de experimentos (tarea T7)
 outputs/                       figuras y tablas
 ```
 
+## Nota sobre el sellado del preregistro v2
+
+El sellado del preregistro v2 es el TAG ANOTADO `v2.1-prereg-sealed` (su mensaje
+contiene la declaración); el commit subyacente `6c4adf4` se commiteó como
+borrador por diseño — el sello es el tag, no el mensaje del commit.
+
 ## La idea en una frase
 
 El DSM nunca entra en el agente; solo sirve para puntuar su salida. El fenotipo
